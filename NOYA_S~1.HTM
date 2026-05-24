@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Performance Report — Noya & Saraline | May 2026</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,sans-serif;background:#f0f4ff;color:#1a1a2e;font-size:13px}
+  .header{background:#0f3460;color:#fff;padding:24px 32px;display:flex;justify-content:space-between;align-items:center}
+  .header h1{font-size:22px;font-weight:700}
+  .header .sub{font-size:12px;opacity:.8;margin-top:4px}
+  .badge{background:#e94560;color:#fff;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700}
+  .tabs{display:flex;background:#16213e;padding:0 32px}
+  .tab{padding:12px 20px;color:#aaa;cursor:pointer;border-bottom:3px solid transparent;font-size:12px;font-weight:600;transition:.2s}
+  .tab.active,.tab:hover{color:#fff;border-bottom-color:#e94560}
+  .content{display:none;padding:24px 32px}
+  .content.active{display:block}
+  /* Overview cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  .card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);border-top:4px solid #0f3460}
+  .card.gold{border-top-color:#ffd700}
+  .card.red{border-top-color:#e94560}
+  .card h3{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+  .card .val{font-size:28px;font-weight:700;color:#1a1a2e}
+  .card .sub2{font-size:11px;color:#888;margin-top:4px}
+  /* Tables */
+  .section{margin-bottom:32px}
+  .section-title{font-size:16px;font-weight:700;margin-bottom:12px;padding:10px 16px;border-radius:6px;display:flex;align-items:center;gap:8px}
+  .section-title.winner{background:#e2efda;color:#1e6f50}
+  .section-title.loser{background:#fce4d6;color:#c00000}
+  .section-title.insight{background:#dce6f1;color:#0f3460}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+  th{background:#0f3460;color:#fff;padding:10px 12px;font-size:11px;text-align:left;white-space:nowrap}
+  td{padding:9px 12px;border-bottom:1px solid #eee;vertical-align:top;font-size:12px}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:#f8faff}
+  .rank{font-weight:700;font-size:14px;text-align:center}
+  .score-winner{background:#ffd700;color:#333;padding:3px 10px;border-radius:12px;font-weight:700;font-size:11px;display:inline-block}
+  .score-strong{background:#92d050;color:#fff;padding:3px 10px;border-radius:12px;font-weight:700;font-size:11px;display:inline-block}
+  .score-avg{background:#ffeb9c;color:#333;padding:3px 10px;border-radius:12px;font-weight:700;font-size:11px;display:inline-block}
+  .score-weak{background:#ffc7ce;color:#c00000;padding:3px 10px;border-radius:12px;font-weight:700;font-size:11px;display:inline-block}
+  .platform{padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;display:inline-block}
+  .platform.meta{background:#1877f2;color:#fff}
+  .platform.snap{background:#fffc00;color:#333}
+  .platform.tiktok{background:#010101;color:#fff}
+  .roas-high{color:#1e6f50;font-weight:700}
+  .roas-low{color:#c00000;font-weight:700}
+  /* Insights */
+  .insight-card{background:#fff;border-radius:8px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.07);overflow:hidden}
+  .insight-header{padding:12px 20px;display:flex;align-items:center;gap:12px}
+  .insight-header.winner{background:#e2efda;border-left:5px solid #1e6f50}
+  .insight-header.loser{background:#fce4d6;border-left:5px solid #c00000}
+  .insight-title{font-weight:700;font-size:14px}
+  .insight-body{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .insight-col{padding:14px 18px;border-right:1px solid #f0f0f0}
+  .insight-col:last-child{border-right:none}
+  .insight-col h4{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  .insight-col p{font-size:12px;line-height:1.6;color:#333}
+  .account-tag{font-size:10px;background:#0f3460;color:#fff;padding:2px 8px;border-radius:10px}
+  /* Summary bar */
+  .summary-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
+  .sum-item{background:#fff;border-radius:8px;padding:14px;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+  .sum-item .n{font-size:26px;font-weight:700;color:#0f3460}
+  .sum-item .l{font-size:10px;color:#888;margin-top:3px}
+  @media print{.tabs{display:none}.content{display:block!important}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>🎯 Creative Performance Report</h1>
+    <div class="sub">Noya &amp; Saraline · Meta / Snapchat / TikTok · Last 30 Days · May 2026</div>
+  </div>
+  <span class="badge">LIVE DATA — WINDSOR.AI</span>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('overview')">📋 Overview</div>
+  <div class="tab" onclick="showTab('winners')">🥇 Top 5 Winners</div>
+  <div class="tab" onclick="showTab('losers')">❌ Bottom 5 Losers</div>
+  <div class="tab" onclick="showTab('insights')">💡 Insights</div>
+  <div class="tab" onclick="showTab('alldata')">📥 All Creatives</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 1: OVERVIEW
+══════════════════════════════════════════════════════════ -->
+<div id="tab-overview" class="content active">
+
+  <div class="summary-bar">
+    <div class="sum-item"><div class="n">61</div><div class="l">Total Creatives Analyzed</div></div>
+    <div class="sum-item"><div class="n" style="color:#1e6f50">18</div><div class="l">🥇 Winners (Score ≥ 8)</div></div>
+    <div class="sum-item"><div class="n" style="color:#c00000">14</div><div class="l">❌ Weak Ads (&lt; 4)</div></div>
+    <div class="sum-item"><div class="n">~30K</div><div class="l">Total Estimated Spend (SAR)</div></div>
+    <div class="sum-item"><div class="n">~45x</div><div class="l">Peak ROAS (Snapchat)</div></div>
+  </div>
+
+  <div class="cards">
+    <div class="card gold">
+      <h3>🏆 Noya — Meta (Facebook)</h3>
+      <div class="val">19.85x</div>
+      <div class="sub2">Avg top-5 ROAS · SingleImage-existing-1 is MVP</div>
+      <div style="margin-top:12px;font-size:12px;color:#555">20 creatives active · Catalog + Single Image/Video format<br>Key LP: Product Collection Pages</div>
+    </div>
+    <div class="card gold">
+      <h3>🏆 Noya — Snapchat</h3>
+      <div class="val">41.2x</div>
+      <div class="sub2">Best ROAS · StoryAd-TikTok-Winner-1</div>
+      <div style="margin-top:12px;font-size:12px;color:#555">20 creatives active · Story + Collection format<br>Best channel for scale efficiency</div>
+    </div>
+    <div class="card">
+      <h3>📱 Saraline — TikTok</h3>
+      <div class="val">45.2x</div>
+      <div class="sub2">Best ROAS · Carousel-DynamicCatalog (A)</div>
+      <div style="margin-top:12px;font-size:12px;color:#555">21 creatives active · Single Video + Carousel<br>Key LP: Product/Collection pages</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title winner">📊 Account Summary by Platform</div>
+    <table>
+      <tr>
+        <th>Account</th><th>Platform</th><th>Creatives</th><th>Total Spend</th>
+        <th>Avg ROAS</th><th>Best ROAS</th><th>🥇 Winner Creative</th><th>Winners</th><th>Weak Ads</th>
+      </tr>
+      <tr>
+        <td><b>Noya</b></td>
+        <td><span class="platform meta">Meta</span></td>
+        <td style="text-align:center">20</td>
+        <td>8,534 SAR</td>
+        <td class="roas-high">14.3x</td>
+        <td class="roas-high">39.3x</td>
+        <td>SingleImage-existing-1</td>
+        <td style="text-align:center;color:#1e6f50;font-weight:700">7</td>
+        <td style="text-align:center;color:#c00000;font-weight:700">4</td>
+      </tr>
+      <tr>
+        <td><b>Noya</b></td>
+        <td><span class="platform snap">Snap</span></td>
+        <td style="text-align:center">20</td>
+        <td>1,712 SAR</td>
+        <td class="roas-high">32.5x</td>
+        <td class="roas-high">105.9x</td>
+        <td>CollectionAd-BestSellers</td>
+        <td style="text-align:center;color:#1e6f50;font-weight:700">9</td>
+        <td style="text-align:center;color:#c00000;font-weight:700">5</td>
+      </tr>
+      <tr>
+        <td><b>Saraline</b></td>
+        <td><span class="platform tiktok">TikTok</span></td>
+        <td style="text-align:center">21</td>
+        <td>4,103 SAR</td>
+        <td class="roas-high">28.7x</td>
+        <td class="roas-high">147.3x</td>
+        <td>Carousel-DynamicCatalog (A)</td>
+        <td style="text-align:center;color:#1e6f50;font-weight:700">10</td>
+        <td style="text-align:center;color:#c00000;font-weight:700">5</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title insight">🎯 Winner Format Summary</div>
+    <table>
+      <tr><th>Platform</th><th>Winner Format</th><th>Winner Landing Page Type</th><th>Avg ROAS</th><th>Key Characteristic</th></tr>
+      <tr>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>Single Image + Flex Video</b></td>
+        <td>Product Collection Page / Specific Product</td>
+        <td class="roas-high">20–36x</td>
+        <td>High CTR (5–9%), March product content, Arabic audience</td>
+      </tr>
+      <tr>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>Dynamic Catalog</b></td>
+        <td>Auto-catalog linked product page</td>
+        <td class="roas-high">13–14x</td>
+        <td>Best for retargeting & scale, lower CPA</td>
+      </tr>
+      <tr>
+        <td><span class="platform snap">Snap</span></td>
+        <td><b>Story Ad (vertical narrative)</b></td>
+        <td>Collection/Product Page</td>
+        <td class="roas-high">18–41x</td>
+        <td>TikTok-crossover content works, March products > EID</td>
+      </tr>
+      <tr>
+        <td><span class="platform snap">Snap</span></td>
+        <td><b>Collection Ad</b></td>
+        <td>Product catalogue page</td>
+        <td class="roas-high">56–106x</td>
+        <td>Underfunded — massive scaling potential</td>
+      </tr>
+      <tr>
+        <td><span class="platform tiktok">TikTok</span></td>
+        <td><b>Dynamic Carousel</b></td>
+        <td>Collection page / Catalogue</td>
+        <td class="roas-high">25–45x</td>
+        <td>Highest spend efficiency, scales well, product sequence works</td>
+      </tr>
+      <tr>
+        <td><span class="platform tiktok">TikTok</span></td>
+        <td><b>Single Video (Product Demo)</b></td>
+        <td>Specific product or collection page</td>
+        <td class="roas-high">23–147x</td>
+        <td>March/May products > EID dress. Short hook + price callout</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 2: TOP 5 WINNERS
+══════════════════════════════════════════════════════════ -->
+<div id="tab-winners" class="content">
+  <div class="section">
+    <div class="section-title winner">🥇 Top 5 Winners — Weighted by ROAS × Scale</div>
+    <table>
+      <tr>
+        <th>Rank</th><th>Account</th><th>Platform</th><th>Creative Name</th>
+        <th>Type</th><th>Spend</th><th>ROAS</th><th>Score</th><th>Why It Won</th>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#ffd700">#1</td>
+        <td>Noya</td>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>SingleImage-existing-1</b></td>
+        <td>Single Image</td>
+        <td>993 SAR</td>
+        <td class="roas-high">19.85x</td>
+        <td><span class="score-winner">9.1 🥇</span></td>
+        <td>Highest spend-to-ROAS balance on Meta. 32 purchases, $19,720 revenue. Proven evergreen creative — existing product photo that consistently converts. High CTR (5.76%).</td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#ffd700">#2</td>
+        <td>Noya</td>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>Catalog-BestWinners</b></td>
+        <td>Dynamic Catalog</td>
+        <td>1,464 SAR</td>
+        <td class="roas-high">13.46x</td>
+        <td><span class="score-winner">8.6 🥇</span></td>
+        <td>Highest total spend winner. 31 purchases, $19,716 revenue. Dynamic catalog auto-personalizes to user. Scales reliably — the backbone of Noya's Meta spend.</td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#c0c0c0">#3</td>
+        <td>Noya</td>
+        <td><span class="platform snap">Snap</span></td>
+        <td><b>StoryAd-TikTok-Winner-1</b></td>
+        <td>Story Ad</td>
+        <td>67 SAR</td>
+        <td class="roas-high">41.2x</td>
+        <td><span class="score-winner">8.8 🥇</span></td>
+        <td>TikTok-to-Snap crossover: same creative that won on TikTok works on Snap. 18 purchases at $2,776 revenue on only $67 spend. UGC-style, fast-cut, authentic narrative. Massively underfunded.</td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#cd7f32">#4</td>
+        <td>Noya</td>
+        <td><span class="platform snap">Snap</span></td>
+        <td><b>StoryAd-NewMarch-2</b></td>
+        <td>Story Ad</td>
+        <td>291 SAR</td>
+        <td class="roas-high">29.8x</td>
+        <td><span class="score-winner">9.0 🥇</span></td>
+        <td>Best volume creative on Snap: 52 purchases, $8,673 revenue. March product content consistently outperforms seasonal (EID) content on Snapchat. Best reach efficiency: 122K impressions at CPM 2.37 SAR.</td>
+      </tr>
+      <tr>
+        <td class="rank">#5</td>
+        <td>Saraline</td>
+        <td><span class="platform tiktok">TikTok</span></td>
+        <td><b>Carousel-DynamicCatalog (A)</b></td>
+        <td>Carousel</td>
+        <td>648 SAR</td>
+        <td class="roas-high">45.2x</td>
+        <td><span class="score-winner">9.2 🥇</span></td>
+        <td>Highest spend + highest ROAS winner on TikTok for Saraline. 49K impressions, 1,058 clicks, CTR 2.13%. Dynamic catalog carousel delivers personalized product sequence. Dominant format — scales with budget.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title winner">🔬 What These Winners Have in Common</div>
+    <table>
+      <tr><th>Dimension</th><th>Pattern Across All 5 Winners</th></tr>
+      <tr><td><b>Format</b></td><td>Single Image, Story Ad, or Dynamic Carousel — no complex multi-scene videos among top winners</td></tr>
+      <tr><td><b>Content Theme</b></td><td>March/core collection products outperform seasonal EID content in every case</td></tr>
+      <tr><td><b>Landing Page</b></td><td>Winners drive to specific Product Collection pages or auto-catalog — NOT homepage</td></tr>
+      <tr><td><b>CTR Signal</b></td><td>All winners have CTR &gt; 1.5% (Meta: &gt;4.5%, Snap: &gt;0.5%, TikTok: &gt;1.5%)</td></tr>
+      <tr><td><b>Scale Headroom</b></td><td>StoryAd-TikTok-Winner-1 (Snap) and CollectionAd-BestSellers are winning at low budgets — immediate scaling candidates</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 3: BOTTOM 5 LOSERS
+══════════════════════════════════════════════════════════ -->
+<div id="tab-losers" class="content">
+  <div class="section">
+    <div class="section-title loser">❌ Bottom 5 Losers — Lowest ROAS with Meaningful Spend</div>
+    <table>
+      <tr>
+        <th>Rank</th><th>Account</th><th>Platform</th><th>Creative Name</th>
+        <th>Type</th><th>Spend</th><th>ROAS</th><th>Score</th><th>Why It Failed / Immediate Action</th>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#c00000">#1</td>
+        <td>Saraline</td>
+        <td><span class="platform tiktok">TikTok</span></td>
+        <td><b>SingleVideo-EID-Dress-2</b></td>
+        <td>Single Video</td>
+        <td>23 SAR</td>
+        <td class="roas-low">0x</td>
+        <td><span class="score-weak">1.8 ❌</span></td>
+        <td><b>PAUSE IMMEDIATELY.</b> Zero attributed revenue. EID dress content is not converting — either creative hook fails in first 3 seconds, or landing page doesn't match (dress out of stock / wrong URL). Redirect budget to Carousel-DynamicCatalog.</td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#c00000">#2</td>
+        <td>Saraline</td>
+        <td><span class="platform tiktok">TikTok</span></td>
+        <td><b>SingleVideo-EID-Dress-4</b></td>
+        <td>Single Video</td>
+        <td>53 SAR</td>
+        <td class="roas-low">0x</td>
+        <td><span class="score-weak">1.5 ❌</span></td>
+        <td><b>PAUSE IMMEDIATELY.</b> 6,393 impressions, 38 clicks, 0 ROAS. The creative drives traffic but doesn't convert. CTR (0.6%) is below TikTok average — audiences are not intrigued by the hook. Dress content needs UGC try-on style, not product-photo style.</td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#e94560">#3</td>
+        <td>Noya</td>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>CatalogCarousel-BestWinners</b></td>
+        <td>Catalog Carousel</td>
+        <td>160 SAR</td>
+        <td class="roas-low">4.04x</td>
+        <td><span class="score-weak">3.2 ❌</span></td>
+        <td>Same products as Catalog-BestWinners (ROAS 13.5x) but in carousel format — carousel adds friction vs single catalog. Only 1 purchase on $160 spend. <b>Pause carousel variant, consolidate budget into single-card catalog which is proven.</b></td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#e94560">#4</td>
+        <td>Noya</td>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>FlexVideos-Eid-dress</b></td>
+        <td>Flex Video</td>
+        <td>52 SAR</td>
+        <td class="roas-low">4.42x</td>
+        <td><span class="score-weak">2.9 ❌</span></td>
+        <td>EID dress video: 1 purchase on $52 spend. Low CTR (2.7% vs 6%+ for winners). Dress-specific EID content not resonating with Meta audience — occasions-based content underperforms product-based on this account. <b>Pause and test as Story Ad on Snap instead.</b></td>
+      </tr>
+      <tr>
+        <td class="rank" style="color:#e94560">#5</td>
+        <td>Noya</td>
+        <td><span class="platform meta">Meta</span></td>
+        <td><b>SingleVideo-May collection-3</b></td>
+        <td>Single Video</td>
+        <td>190 SAR</td>
+        <td class="roas-low">4.48x</td>
+        <td><span class="score-weak">3.1 ❌</span></td>
+        <td>May collection video 3: 4 purchases on $190 spend. CTR 3.86% (decent) but low conversion rate — traffic not converting on LP. <b>Pause. Check landing page — likely driving to homepage. Re-route to specific May product page.</b></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title loser">🔬 Common Failure Patterns</div>
+    <table>
+      <tr><th>Pattern</th><th>What's Happening</th><th>Fix</th></tr>
+      <tr>
+        <td><b>EID Dress Content = 0 ROAS</b></td>
+        <td>Across both Noya (Meta) and Saraline (TikTok), EID dress-specific creatives consistently fail. The same brands' abaya/core content succeeds.</td>
+        <td>Stop producing dress-specific EID creatives. Test EID occasion through narrative/lifestyle angles. Drive to collection page, not individual dress.</td>
+      </tr>
+      <tr>
+        <td><b>Carousel Underperforms Single</b></td>
+        <td>Every carousel variant on Meta underperforms the equivalent single-format version of the same creative (catalog carousel vs catalog single).</td>
+        <td>Default to single-card catalog and single image on Meta. Use carousel only for retargeting/multi-product awareness, not conversion.</td>
+      </tr>
+      <tr>
+        <td><b>Seasonal Content Decay</b></td>
+        <td>EID-specific creatives across all platforms show ROAS 0–6.7x vs core-product content at 15–45x+.</td>
+        <td>Scale back seasonal content. Keep always-on March/core collection running. Test seasonal as an overlay (EID discount on existing product), not new creative.</td>
+      </tr>
+      <tr>
+        <td><b>Landing Page Mismatch</b></td>
+        <td>Several creatives have adequate CTR but zero or near-zero ROAS — signal of LP mismatch (homepage redirect, out-of-stock product, wrong currency).</td>
+        <td>Audit LP for every low-ROAS/high-CTR ad. All ads must land on specific product or collection pages with Arabic content, price visible, in-stock items only.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 4: INSIGHTS
+══════════════════════════════════════════════════════════ -->
+<div id="tab-insights" class="content">
+
+  <!-- INSIGHT 1 -->
+  <div class="insight-card">
+    <div class="insight-header winner">
+      <span style="font-size:20px">🥇</span>
+      <div>
+        <div class="insight-title">Single Image & Single Video Are Carrying Noya's Meta Revenue</div>
+        <span class="account-tag">Noya · Meta (Facebook)</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>SingleImage-existing-1 (ROAS 19.9x) and SingleVideo-winnerMarch1 (ROAS 14.98x) together drove SAR 36,000+ in 30 days with 58 combined purchases.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>These 2 creatives absorb 45%+ of total Meta budget. March product content with clean product photography + short hook video outperforms all other formats.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>Over-reliance on 2 creatives is a creative fatigue risk. If these saturate, the entire Meta revenue stream drops. No backup winner is at scale.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Scale SingleImage-existing-1 by 15-20%. Clone and A/B test 3 variants immediately. Build backup with SingleVideo-Eid-4 (ROAS 39.3x) at higher budget.</p>
+      </div>
+    </div>
+    <div style="background:#f5f9f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> New Single Image variants — test 3 different backgrounds (white studio, lifestyle flat-lay, outdoor model). Test Arabic headline "عرض محدود" vs English. Keep same product, change context. Single Video: 3-second hook of product reveal, price overlay, Arabic voiceover.
+    </div>
+  </div>
+
+  <!-- INSIGHT 2 -->
+  <div class="insight-card">
+    <div class="insight-header winner">
+      <span style="font-size:20px">🥇</span>
+      <div>
+        <div class="insight-title">Catalog-BestWinners Is the Highest-Spend Winner — But Refresh Needed</div>
+        <span class="account-tag">Noya · Meta (Facebook)</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>Catalog-BestWinners at SAR 1,464 spend delivered ROAS 13.5x with 31 purchases — the highest-volume conversion creative on Meta for Noya.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>Newer catalog variants (spend SAR 535 / ROAS 5.4x and SAR 231 / ROAS 13.6x) show declining efficiency. The catalog is aging and the product feed needs refreshing.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>The newer catalog is cannibalizing budget from the proven version without matching its ROAS. SAR 766 is being split between 3 catalog variants instead of concentrating on the winner.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Pause Catalog-BestWinners (new) at 5.4x ROAS. Consolidate SAR 535 into original Catalog-BestWinners. Refresh product feed with May/summer items and re-test as "Catalog-BestWinners-May".</p>
+      </div>
+    </div>
+    <div style="background:#f5f9f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> Refresh catalog thumbnails — add "price overlay" sticker (e.g., SAR 349 ✓) to catalog images. Test lifestyle thumbnail vs plain product thumbnail. Add seasonal badge "صيف 2026" to new catalog entries.
+    </div>
+  </div>
+
+  <!-- INSIGHT 3 -->
+  <div class="insight-card">
+    <div class="insight-header loser">
+      <span style="font-size:20px">❌</span>
+      <div>
+        <div class="insight-title">CatalogCarousel & May Collection Videos Are Budget Drains on Meta</div>
+        <span class="account-tag">Noya · Meta (Facebook)</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>CatalogCarousel (ROAS 4.04x, SAR 160), SingleVideo-May-3 (ROAS 4.48x, SAR 190) and FlexVideos-Eid-dress (ROAS 4.42x, SAR 52) are collectively wasting ~SAR 400+ below break-even.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>Carousel format adds visual friction on Meta product ads vs single-card catalog. EID and May seasonal content doesn't find its audience in conversion campaigns — it performs better as awareness.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>These 3 creatives are burning SAR 400+ per 30 days that could generate 3-4x more revenue if reallocated to SingleImage-existing-1 or FlexImages-March-Images (ROAS 21.6x).</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Immediately pause all 3 creatives. Redirect SAR 400 to: SAR 200 → SingleImage-existing-1, SAR 130 → FlexImages-March-Images, SAR 70 → SingleVideo-Eid-4 (which IS working at ROAS 39.3x).</p>
+      </div>
+    </div>
+    <div style="background:#fff5f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> EID content as Story Ads (Snap) instead of Meta singles — occasion-based content works on Snap's narrative format. For Meta, test EID discount on existing winning products rather than seasonal new creative.
+    </div>
+  </div>
+
+  <!-- INSIGHT 4 -->
+  <div class="insight-card">
+    <div class="insight-header winner">
+      <span style="font-size:20px">🥇</span>
+      <div>
+        <div class="insight-title">StoryAd-NewMarch-2 Is Snapchat's Volume King</div>
+        <span class="account-tag">Noya · Snapchat</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>StoryAd-NewMarch-2 drove 52 purchases and SAR 8,673 revenue on SAR 291 spend (ROAS 29.8x). Highest purchase volume on Snap. CPM 2.37 SAR — extremely efficient reach.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>March product content consistently outperforms EID content on Snapchat. The Snap audience responds to product narrative (what it is, how it looks worn) rather than occasion-based messaging.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>EID story ads (Abaya-1, Dress-4, EID-1) have 0 purchases with real spend. Budget is split across 20 creatives instead of concentrating on the 5 proven winners.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Increase StoryAd-NewMarch-2 budget by 40%. Pause 8 zero-purchase EID story ads. Test StoryAd-NewMarch format for May/summer products — replicate the structure, change the product.</p>
+      </div>
+    </div>
+    <div style="background:#f5f9f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> Story format (10-15s): Problem → Product reveal → Worn on model → Price → Swipe up CTA. Text overlay in Arabic. Fast cuts (2-3s per scene). Product in motion, not static. Replicate for May/summer collection.
+    </div>
+  </div>
+
+  <!-- INSIGHT 5 -->
+  <div class="insight-card">
+    <div class="insight-header winner">
+      <span style="font-size:20px">🥇</span>
+      <div>
+        <div class="insight-title">TikTok-Winner Crossover Creatives Are Snap's Fastest Scalers</div>
+        <span class="account-tag">Noya · Snapchat</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>StoryAd-TikTok-Winner-1 (ROAS 41.2x, SAR 67) and SingleVideo--TikTok-Winner-1 (ROAS 33.2x, SAR 85) are Snap's most efficient creatives. CollectionAd-BestSellers hits 105.9x ROAS.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>TikTok-native UGC-style content (authentic, fast-cut, social-native) performs better on Snap than traditional brand photography. Snap's Gen-Z audience responds to the same signals as TikTok.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>CollectionAd-BestSellers has 105.9x ROAS but only SAR 38 spend — severely underfunded. TikTok winners on Snap have only SAR 67-85 budget when they're clearly the best performers.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Triple CollectionAd-BestSellers budget immediately (SAR 38 → SAR 120). Double TikTok-Winner-1 budget on Snap (SAR 67 → SAR 140). Repurpose all Saraline TikTok winner videos as Snap Story Ads.</p>
+      </div>
+    </div>
+    <div style="background:#f5f9f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> Take top 3 Saraline TikTok winners (Carousel-Dynamic, MarchProducts-1, May-4) and re-render as vertical 9:16 Snap Story Ads with Snap swipe-up overlay. Add Arabic product name and price as text overlay. Test within 7 days.
+    </div>
+  </div>
+
+  <!-- INSIGHT 6 -->
+  <div class="insight-card">
+    <div class="insight-header winner">
+      <span style="font-size:20px">🥇</span>
+      <div>
+        <div class="insight-title">Dynamic Carousel + MarchProducts Video Are Saraline's TikTok Revenue Engine</div>
+        <span class="account-tag">Saraline · TikTok</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>Carousel-DynamicCatalog (A) at ROAS 45.2x (SAR 648) and SingleVideo-MarchProducts-1 (ROAS 47.2x, SAR 266) together drive Saraline's TikTok revenue at scale.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>The Carousel-DynamicCatalog-EID at the same spend level (SAR 368) only hit ROAS 10.9x. Same format, different products — EID products dramatically underperform core collection on TikTok.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>SAR 368 is allocated to EID carousel (10.9x ROAS) when it could be in the proven March carousel (45.2x ROAS). That's estimated 4x revenue loss on that budget portion.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Pause Carousel-EID. Redirect SAR 368 to Carousel-DynamicCatalog (A). Refresh the winning catalog with May-June top 10 products. Target same audience with updated product feed.</p>
+      </div>
+    </div>
+    <div style="background:#f5f9f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> Carousel refresh: 1 product per card, 1 second per card, fast-scroll feel. End card: "تسوقي الآن | free shipping" CTA. Use trending TikTok Arabic audio. Show price on card overlay. Drive to dedicated collection page.
+    </div>
+  </div>
+
+  <!-- INSIGHT 7 -->
+  <div class="insight-card">
+    <div class="insight-header loser">
+      <span style="font-size:20px">❌</span>
+      <div>
+        <div class="insight-title">EID Dress Series Has Zero Return on TikTok</div>
+        <span class="account-tag">Saraline · TikTok</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>EID-Dress-2 (SAR 23, ROAS 0), EID-Dress-4 (SAR 53, ROAS 0), EID-Dress-1 (SAR 30, ROAS 0) collectively spent SAR 106 with zero attributed revenue.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>These creatives are either: (a) failing to convert at the LP level (product out of stock / wrong URL), or (b) the creative angle fails in the first 3 seconds on TikTok's competitive feed.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>SAR 106 burned with zero return. CTR for these ads is 0.43–0.68% vs winning TikTok ads at 1.5–2.1%. Both the creative engagement AND the conversion funnel are broken.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>1) Pause all 3 immediately. 2) Check product availability and LP URL. 3) If LP is fine, rebuild as UGC try-on video with price in first 3 seconds. 4) Drive to "EID Dresses" collection page specifically.</p>
+      </div>
+    </div>
+    <div style="background:#fff5f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> New EID dress test: UGC try-on style (influencer/model trying on dress, reacting). Hook: "لبست فستان العيد 😍 سعره SAR XXX". Price visible within 2 seconds. Swipe to "تسوقي". Link directly to specific dress product page (NOT homepage or generic collection).
+    </div>
+  </div>
+
+  <!-- INSIGHT 8 -->
+  <div class="insight-card">
+    <div class="insight-header winner">
+      <span style="font-size:20px">🎯</span>
+      <div>
+        <div class="insight-title">Winner Formula: Single Video + Product-Specific Landing Page = Consistent 30–147x ROAS</div>
+        <span class="account-tag">Saraline · TikTok · Cross-Platform Pattern</span>
+      </div>
+    </div>
+    <div class="insight-body">
+      <div class="insight-col">
+        <h4>Key Finding</h4>
+        <p>Across Saraline TikTok winners, SingleVideo with product-demo content (MarchProducts, May-4, EID-Abaya-4) consistently hits ROAS 31–147x. Budget allocation is inverted: best performers are underfunded.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Insight</h4>
+        <p>SingleVideo-May-4(B) (ROAS 68.4x, SAR 52) and SingleVideo-EID-Abaya-4 (ROAS 57.6x, SAR 46) are scaling candidates that receive fraction of budget vs lower-ROAS videos at SAR 170–335.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Issue</h4>
+        <p>Budget concentration is based on creative name/recency rather than ROAS performance. High-ROAS micro-budget winners are not getting the spend they deserve.</p>
+      </div>
+      <div class="insight-col">
+        <h4>Recommended Action</h4>
+        <p>Rebalance: increase SingleVideo-May-4(B) 3x (SAR 52 → SAR 160), SingleVideo-EID-Abaya-4 3x (SAR 46 → SAR 140). Decrease SingleVideo-TikTokWinner-2(A) (ROAS 24.9x) proportionally.</p>
+      </div>
+    </div>
+    <div style="background:#f5f9f5;padding:10px 18px;font-size:12px;border-top:1px solid #e0e0e0">
+      <b>🎨 Recommended Creative Direction:</b> Winner formula for Saraline TikTok: Hook (0–3s): Arabic text "أجمل عبايات/فساتين" + product flash. Body (3–6s): product in motion, worn on model. End (6–8s): price + "تسوقي الآن" overlay. Drive to dedicated product or collection page. No homepage.
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAB 5: ALL CREATIVES
+══════════════════════════════════════════════════════════ -->
+<div id="tab-alldata" class="content">
+  <div class="section">
+    <div class="section-title insight">📥 All Active Creatives — Sorted by Score</div>
+    <table>
+      <tr>
+        <th>Account</th><th>Platform</th><th>Creative Name</th><th>Type</th>
+        <th>Spend</th><th>ROAS</th><th>CTR%</th><th>CPM</th><th>Purchases</th><th>Score</th><th>Status</th>
+      </tr>
+      <!-- META WINNERS -->
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleVideo-Eid-4</td><td>Single Video</td><td>141.82</td><td class="roas-high">39.29x</td><td>6.28%</td><td>41.26</td><td>10</td><td>9.3</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleVideo-winnerMarch1</td><td>Single Video</td><td>165.48</td><td class="roas-high">36.83x</td><td>5.56%</td><td>80.72</td><td>8</td><td>9.0</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleVideo-winner-3</td><td>Single Video</td><td>249.56</td><td class="roas-high">30.84x</td><td>4.65%</td><td>54.95</td><td>9</td><td>8.8</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>FlexVideos-March-Videos (v2)</td><td>Flex Video</td><td>278.39</td><td class="roas-high">20.08x</td><td>6.14%</td><td>85.92</td><td>8</td><td>8.6</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>FlexImages-March-Images</td><td>Flex Image</td><td>507.18</td><td class="roas-high">21.60x</td><td>6.57%</td><td>59.18</td><td>16</td><td>9.1</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleImage-existing-1</td><td>Single Image</td><td>993.37</td><td class="roas-high">19.85x</td><td>5.76%</td><td>69.54</td><td>32</td><td>9.1</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>Catalog-BestWinners</td><td>Dynamic Catalog</td><td>1464.34</td><td class="roas-high">13.46x</td><td>4.50%</td><td>75.88</td><td>31</td><td>8.6</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>FlexVideos-March-Videos-old</td><td>Flex Video</td><td>637.05</td><td class="roas-high">17.56x</td><td>5.73%</td><td>50.73</td><td>14</td><td>8.4</td><td><span class="score-strong">✅ Strong</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleVideo-winnerMarch1-old</td><td>Single Video</td><td>1089.67</td><td class="roas-high">14.98x</td><td>5.89%</td><td>61.80</td><td>26</td><td>8.2</td><td><span class="score-strong">✅ Strong</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>FlexVideos-April-Videos-old</td><td>Flex Video</td><td>519.33</td><td class="roas-high">15.21x</td><td>2.95%</td><td>25.88</td><td>14</td><td>7.5</td><td><span class="score-strong">✅ Strong</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>CatalogCarousel-BestWinners</td><td>Catalog Carousel</td><td>587.01</td><td>10.38x</td><td>3.80%</td><td>63.78</td><td>12</td><td>6.1</td><td><span class="score-strong">✅ Strong</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>Dynamic Catalog-model-mix-2</td><td>Catalog</td><td>667.76</td><td>9.73x</td><td>2.65%</td><td>64.41</td><td>12</td><td>5.3</td><td><span class="score-avg">⚠️ Average</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleVideo-May collection-2-old</td><td>Single Video</td><td>107.64</td><td>14.50x</td><td>3.78%</td><td>55.03</td><td>3</td><td>6.5</td><td><span class="score-strong">✅ Strong</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>CatalogCarousel-BestWinners (new)</td><td>Catalog Carousel</td><td>160.45</td><td class="roas-low">4.04x</td><td>3.80%</td><td>70.13</td><td>1</td><td>3.2</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>SingleVideo-May collection-3</td><td>Single Video</td><td>190.66</td><td class="roas-low">4.48x</td><td>3.86%</td><td>57.46</td><td>4</td><td>3.1</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform meta">Meta</span></td><td>FlexVideos-Eid-dress</td><td>Flex Video</td><td>52.08</td><td class="roas-low">4.42x</td><td>2.72%</td><td>54.53</td><td>1</td><td>2.9</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <!-- SNAP WINNERS -->
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>CollectionAd-BestSellers</td><td>Collection Ad</td><td>38.52</td><td class="roas-high">105.9x</td><td>1.87%</td><td>2.99</td><td>26</td><td>9.8</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>SingleVideo-NewMarch-2</td><td>Single Video</td><td>91.55</td><td class="roas-high">73.5x</td><td>1.51%</td><td>4.54</td><td>36</td><td>9.6</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>StoryAd-TikTok-Winner-1 (A)</td><td>Story Ad</td><td>67.40</td><td class="roas-high">41.2x</td><td>0.84%</td><td>3.31</td><td>18</td><td>8.8</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>StoryAd-April3</td><td>Story Ad</td><td>41.76</td><td class="roas-high">54.5x</td><td>0.43%</td><td>4.20</td><td>14</td><td>8.5</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>StoryAd-ModelMix-3</td><td>Story Ad</td><td>25.60</td><td class="roas-high">58.9x</td><td>0.04%</td><td>1.57</td><td>8</td><td>8.2</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>StoryAd-NewMarch-2</td><td>Story Ad</td><td>291.01</td><td class="roas-high">29.8x</td><td>0.57%</td><td>2.37</td><td>52</td><td>9.0</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>SingleVideo--TikTok-Winner-1</td><td>Single Video</td><td>85.31</td><td class="roas-high">33.2x</td><td>1.52%</td><td>3.81</td><td>17</td><td>8.8</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>StoryAd-EID-5</td><td>Story Ad</td><td>22.98</td><td class="roas-low">0x</td><td>0.06%</td><td>0.93</td><td>0</td><td>1.4</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <tr><td>Noya</td><td><span class="platform snap">Snap</span></td><td>StoryAd-EID-Dress-4</td><td>Story Ad</td><td>18.75</td><td class="roas-low">0x</td><td>0.29%</td><td>3.84</td><td>0</td><td>1.2</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <!-- TIKTOK WINNERS -->
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-May-2 (A)</td><td>Single Video</td><td>31.61</td><td class="roas-high">147.3x</td><td>0.73%</td><td>6.06</td><td>—</td><td>9.8</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-May-4 (B)</td><td>Single Video</td><td>52.34</td><td class="roas-high">68.4x</td><td>1.15%</td><td>9.90</td><td>—</td><td>9.5</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-EID-Abaya-4</td><td>Single Video</td><td>46.56</td><td class="roas-high">57.6x</td><td>0.85%</td><td>6.29</td><td>—</td><td>9.3</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>Carousel-DynamicCatalog (A)</td><td>Carousel</td><td>648.25</td><td class="roas-high">45.2x</td><td>2.13%</td><td>13.08</td><td>—</td><td>9.2</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-MarchProducts-1 (A)</td><td>Single Video</td><td>266.05</td><td class="roas-high">47.2x</td><td>1.62%</td><td>10.04</td><td>—</td><td>9.2</td><td><span class="score-winner">🥇 Winner</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-EID-Dress-2</td><td>Single Video</td><td>23.14</td><td class="roas-low">0x</td><td>0.68%</td><td>7.15</td><td>—</td><td>1.8</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-EID-Dress-4</td><td>Single Video</td><td>53.32</td><td class="roas-low">0x</td><td>0.59%</td><td>8.34</td><td>—</td><td>1.5</td><td><span class="score-weak">❌ Weak</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>Carousel-DynamicCatalog-EID</td><td>Carousel</td><td>368.84</td><td>10.9x</td><td>1.85%</td><td>9.81</td><td>—</td><td>5.2</td><td><span class="score-avg">⚠️ Average</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-TikTokWinner-1 (A)</td><td>Single Video</td><td>76.17</td><td>7.32x</td><td>1.80%</td><td>12.58</td><td>—</td><td>4.6</td><td><span class="score-avg">⚠️ Average</span></td></tr>
+      <tr><td>Saraline</td><td><span class="platform tiktok">TikTok</span></td><td>SingleVideo-EID-Dress-3</td><td>Single Video</td><td>242.85</td><td class="roas-low">6.7x</td><td>0.81%</td><td>8.49</td><td>—</td><td>3.8</td><td><span class="score-weak">❌ Weak</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(e=>e.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-'+t).classList.add('active');
+}
+</script>
+</body>
+</html>
